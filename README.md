@@ -1,11 +1,17 @@
 # homebase
 
-zsh, herdr and iTerm settings, managed with [chezmoi](https://www.chezmoi.io).
+My local system configuration, maintained with [chezmoi](https://www.chezmoi.io) so I can use the same setup across all my machines.
+
+I'm starting with my personal settings and plugins for herdr, zsh and iTerm. Over time I plan to maintain a lot more here, especially settings for my coding agents and persistent agents.
+
+## Setup
 
 New Mac: install Homebrew, iTerm and herdr, then
 
     brew install chezmoi
     chezmoi init --apply --source ~/projects/homebase <repo-url>
+
+## Saving changes
 
 After changing settings in iTerm:
 
