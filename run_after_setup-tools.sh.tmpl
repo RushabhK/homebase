@@ -11,7 +11,7 @@ if ! command -v terminal-notifier >/dev/null; then
   brew install terminal-notifier || echo "Could not install terminal-notifier; herdr notifications need it."
 fi
 
-if ! ls "$HOME"/Library/Fonts/Hack-* /Library/Fonts/Hack-* >/dev/null 2>&1; then
+if [ -z "$(ls "$HOME"/Library/Fonts/Hack-* /Library/Fonts/Hack-* 2>/dev/null)" ]; then
   brew install --cask font-hack || echo "Could not install the Hack font used by the iTerm profile."
 fi
 
