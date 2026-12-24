@@ -13,6 +13,10 @@ New Mac: install Homebrew, iTerm and herdr, then
 
 See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and macOS notifications.
 
+## Claude Code sandbox
+
+`yolo` runs Claude Code without permission prompts, inside the sandbox runtime (`srt`, installed by `chezmoi apply`). The filesystem and network rules are in `~/.srt-claude.json`; after changing them, run `chezmoi add ~/.srt-claude.json`.
+
 ## Saving changes
 
 After changing settings in iTerm:

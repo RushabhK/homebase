@@ -1,0 +1,12 @@
+{
+  "allowPty": true,
+  "network": {
+    "allowedDomains": ["api.anthropic.com", "claude.ai", "platform.claude.com", "github.com", "api.github.com", "registry.npmjs.org"],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg", "~/.config/gcloud", "~/.kube", "~/.netrc"],
+    "allowWrite": [".", "~/.claude", "~/.claude.json*", "~/.npm", "/tmp", "/private/tmp"],
+    "denyWrite": ["~/.claude/settings.json", ".claude/settings.json", ".claude/settings.local.json", ".env"]
+  }
+}

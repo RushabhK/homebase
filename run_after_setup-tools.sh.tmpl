@@ -15,6 +15,13 @@ if [ -z "$(ls "$HOME"/Library/Fonts/Hack-* /Library/Fonts/Hack-* 2>/dev/null)" ]
   brew install --cask font-hack || echo "Could not install the Hack font used by the iTerm profile."
 fi
 
+if ! command -v srt >/dev/null; then
+  if ! command -v npm >/dev/null; then
+    brew install node
+  fi
+  npm i -g @anthropic-ai/sandbox-runtime || echo "Could not install sandbox-runtime (srt); the yolo shortcut needs it."
+fi
+
 if ! command -v herdr >/dev/null; then
   echo "herdr is not installed. Install it from https://herdr.dev, then run: chezmoi apply"
 elif ! herdr plugin list | grep -q 'local\.agent-notify'; then

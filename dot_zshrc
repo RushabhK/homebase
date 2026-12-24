@@ -107,3 +107,11 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+
+# Claude Code with permission prompts skipped, confined by srt (rules: ~/.srt-claude.json)
+yolo() {
+  case "$HOME/" in
+    "${PWD%/}/"*) echo "yolo: cd into a project first" >&2; return 1 ;;
+  esac
+  srt -s ~/.srt-claude.json -- claude --dangerously-skip-permissions --settings '{"sandbox":{"enabled":false}}' "$@"
+}
