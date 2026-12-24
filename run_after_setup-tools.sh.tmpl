@@ -1,0 +1,19 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs what the configs depend on. Runs on every apply; does nothing if all is in place.
+PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh" || exit 1
+fi
+
+if ! command -v terminal-notifier >/dev/null; then
+  brew install terminal-notifier || echo "Could not install terminal-notifier; herdr notifications need it."
+fi
+
+if ! command -v herdr >/dev/null; then
+  echo "herdr is not installed. Install it from https://herdr.dev, then run: chezmoi apply"
+elif ! herdr plugin list | grep -q 'local\.agent-notify'; then
+  herdr plugin link "$HOME/.config/herdr/local-plugins/agent-notify"
+fi
+{{ end -}}

@@ -1,0 +1,10 @@
+id = "local.agent-notify"
+name = "Agent Notify"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Clickable macOS notifications when Claude Code needs input or finishes"
+platforms = ["macos"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["/usr/bin/python3", "notify.py"]

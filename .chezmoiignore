@@ -1,0 +1,5 @@
+README.md
+iterm
+{{ if ne .chezmoi.os "darwin" }}
+Library
+{{ end }}

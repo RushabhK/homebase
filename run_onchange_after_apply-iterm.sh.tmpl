@@ -1,0 +1,5 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Re-runs whenever the saved settings change: {{ include "iterm/settings.plist" | sha256sum }}
+exec /usr/bin/python3 {{ joinPath .chezmoi.sourceDir "iterm/settings.py" | quote }} apply
+{{ end -}}
