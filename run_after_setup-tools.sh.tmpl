@@ -11,6 +11,10 @@ if ! command -v terminal-notifier >/dev/null; then
   brew install terminal-notifier || echo "Could not install terminal-notifier; herdr notifications need it."
 fi
 
+if ! ls "$HOME"/Library/Fonts/Hack-* /Library/Fonts/Hack-* >/dev/null 2>&1; then
+  brew install --cask font-hack || echo "Could not install the Hack font used by the iTerm profile."
+fi
+
 if ! command -v herdr >/dev/null; then
   echo "herdr is not installed. Install it from https://herdr.dev, then run: chezmoi apply"
 elif ! herdr plugin list | grep -q 'local\.agent-notify'; then
