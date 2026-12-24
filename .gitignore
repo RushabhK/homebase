@@ -1,0 +1,21 @@
+# Editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Python (iTerm script, herdr plugins)
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets and logs
+.env
+.env.*
+*.pem
+*.key
+*.log

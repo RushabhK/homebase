@@ -11,6 +11,8 @@ New Mac: install Homebrew, iTerm and herdr, then
     brew install chezmoi
     chezmoi init --apply --source ~/projects/homebase <repo-url>
 
+See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and macOS notifications.
+
 ## Saving changes
 
 After changing settings in iTerm:
