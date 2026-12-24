@@ -5,7 +5,7 @@ zsh, herdr and iTerm settings, managed with [chezmoi](https://www.chezmoi.io).
 New Mac: install Homebrew, iTerm and herdr, then
 
     brew install chezmoi
-    chezmoi init --apply --source ~/.local/share/homebase <repo-url>
+    chezmoi init --apply --source ~/projects/homebase <repo-url>
 
 After changing settings in iTerm:
 
