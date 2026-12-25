@@ -55,7 +55,7 @@
         "Green Component" : 0.54509803921568623
       },
       "Vertical Spacing" : 1.03,
-      "Blinking Cursor" : true,
+      "Blinking Cursor" : false,
       "Dynamic Profile Parent Name" : "Default",
       "Ansi 10 Color" : {
         "Red Component" : 0.34509803921568627,

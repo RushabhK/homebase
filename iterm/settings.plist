@@ -1380,6 +1380,8 @@
 	<integer>9</integer>
 	<key>TabStyleWithAutomaticOption</key>
 	<integer>4</integer>
+	<key>VerticalBarCursorWidth</key>
+	<real>4.0</real>
 	<key>VisualIndicatorForEsc</key>
 	<false/>
 </dict>
