@@ -13,6 +13,12 @@ New Mac: install Homebrew, iTerm and herdr, then
 
 See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and macOS notifications.
 
+## Text-to-speech
+
+`kokoro-say` turns text into speech offline with the Kokoro model. `chezmoi apply` installs it on macOS and Linux, including its Python environment and models (about 470 MB). It needs [uv](https://docs.astral.sh/uv/), which is installed through Homebrew if missing.
+
+    kokoro-say -o out.wav "Hello from Kokoro."
+
 ## Claude Code sandbox
 
 `yolo` runs Claude Code without permission prompts, inside the sandbox runtime (`srt`, installed by `chezmoi apply`). The filesystem and network rules are in `~/.srt-claude.json`; after changing them, run `chezmoi add ~/.srt-claude.json`.

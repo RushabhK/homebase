@@ -1,0 +1,3 @@
+#!/bin/sh
+dir="$HOME/.local/share/kokoro-tts"
+exec "$dir/venv/bin/python" "$dir/kokoro_say.py" "$@"
