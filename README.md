@@ -30,3 +30,7 @@ After changing settings in iTerm:
     python3 "$(chezmoi source-path)/iterm/settings.py" save
 
 then commit and push. Other machines pick it up with `chezmoi update`.
+
+Commits here must use my personal email. In a new clone, turn on the hook that checks it:
+
+    git config core.hooksPath .githooks
