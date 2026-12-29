@@ -1,0 +1,6 @@
+# Claude Code plugins to install on every machine.
+# run_after_setup-claude.sh.tmpl reads this list.
+
+[[claude.plugins]]
+id = "caveman@caveman" # plugin@marketplace
+source = "JuliusBrussee/caveman" # GitHub repo of the marketplace

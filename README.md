@@ -2,7 +2,7 @@
 
 My local system configuration, maintained with [chezmoi](https://www.chezmoi.io) so I can use the same setup across all my machines.
 
-I'm starting with my personal settings and plugins for herdr, zsh and iTerm. Over time I plan to maintain a lot more here, especially settings for my coding agents and persistent agents.
+I'm starting with my personal settings and plugins for herdr, zsh, iTerm and Claude Code. Over time I plan to maintain a lot more here, especially settings for my coding agents and persistent agents.
 
 ## Setup
 
@@ -19,7 +19,11 @@ See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and mac
 
     kokoro-say -o out.wav "Hello from Kokoro."
 
-## Claude Code sandbox
+## Claude Code
+
+See the [Claude Code setup](dot_claude/README.md) for its plugins and skills, including how to add and update them.
+
+### Sandbox
 
 `yolo` runs Claude Code without permission prompts, inside the sandbox runtime (`srt`, installed by `chezmoi apply`). The filesystem and network rules are in `~/.srt-claude.json`; after changing them, run `chezmoi add ~/.srt-claude.json`.
 
