@@ -19,6 +19,10 @@ See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and mac
 
     kokoro-say -o out.wav "Hello from Kokoro."
 
+## Default video player
+
+`chezmoi apply` makes VLC the default app for common video types on macOS, using [duti](https://github.com/moretension/duti), which it installs through Homebrew. VLC itself must already be installed. To add a type, edit the list in `run_after_setup-video-player.sh.tmpl`.
+
 ## Claude Code
 
 See the [Claude Code setup](dot_claude/README.md) for its plugins and skills, including how to add and update them.

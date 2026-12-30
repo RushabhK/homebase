@@ -1,0 +1,23 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Makes VLC the default player for the video types below.
+# Runs on every apply; skips types that already open in VLC.
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+vlc=org.videolan.vlc
+
+if [ ! -d /Applications/VLC.app ] && [ ! -d "$HOME/Applications/VLC.app" ]; then
+  echo "VLC is not installed. Install it, then run: chezmoi apply"
+  exit 0
+fi
+
+if ! command -v duti >/dev/null; then
+  brew install duti || { echo "Could not install duti; it sets VLC as the default video player."; exit 0; }
+fi
+
+for ext in mp4 m4v mov mkv avi webm wmv flv mpg mpeg ts m2ts mts 3gp ogv vob; do
+  if ! duti -x "$ext" 2>/dev/null | grep -qxF "$vlc"; then
+    duti -s "$vlc" ".$ext" all || echo "Could not make VLC the default for .$ext files."
+  fi
+done
+{{ end -}}
