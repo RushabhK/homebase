@@ -3,3 +3,8 @@ onboarding = false
 [theme.custom]
 # Highlight behind the active space/agent in the sidebar
 active_row_bg = "#4a8fc0"
+
+[ui.sidebar.agents]
+# $project comes from the agent-project plugin: the project the agent is working in,
+# instead of the name of the space it was opened from
+rows = [["state_icon", "machine", "$project", "tab"], ["agent"]]

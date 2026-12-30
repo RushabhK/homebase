@@ -4,6 +4,7 @@ My [herdr](https://herdr.dev) settings and plugins. chezmoi puts them in `~/.con
 
 - `config.toml`: herdr settings
 - `local-plugins/agent-notify`: my plugin for macOS notifications from Claude Code
+- `local-plugins/agent-project`: my plugin that names and groups sidebar agents by project
 
 ## Install
 
@@ -13,10 +14,10 @@ Install herdr from [herdr.dev](https://herdr.dev), then run:
 
 This runs a [setup script](../../run_after_setup-tools.sh.tmpl) that:
 
-- installs [terminal-notifier](https://github.com/julienXX/terminal-notifier) through Homebrew, which the plugin uses to show macOS notifications
-- links the `agent-notify` plugin to herdr
+- installs [terminal-notifier](https://github.com/julienXX/terminal-notifier) through Homebrew, which `agent-notify` uses to show macOS notifications
+- links the `agent-notify` and `agent-project` plugins to herdr
 
-If you installed herdr after the first `chezmoi apply`, run it again to link the plugin.
+If you installed herdr after the first `chezmoi apply`, run it again to link the plugins.
 
 ## Agent Notify
 
@@ -29,3 +30,9 @@ If no notifications appear:
 - Allow notifications for terminal-notifier in System Settings > Notifications.
 - Check that `herdr plugin list` shows `local.agent-notify`.
 - Check that `/opt/homebrew/bin/terminal-notifier` exists. If not, run `brew install terminal-notifier`.
+
+## Agent Project
+
+Names each agent in the sidebar after the git project it is working in, and lists agents in the same project together, even when they share a space. Without it, herdr shows the name of the space.
+
+The name updates when an agent starts or its status changes. The grouping replaces herdr's own agent sort order. To go back, run `herdr plugin disable local.agent-project` and remove `[ui.sidebar.agents]` from `config.toml`.

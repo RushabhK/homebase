@@ -24,7 +24,11 @@ fi
 
 if ! command -v herdr >/dev/null; then
   echo "herdr is not installed. Install it from https://herdr.dev, then run: chezmoi apply"
-elif ! herdr plugin list | grep -q 'local\.agent-notify'; then
-  herdr plugin link "$HOME/.config/herdr/local-plugins/agent-notify"
+else
+  for plugin in agent-notify agent-project; do
+    if ! herdr plugin list | grep -q "local\.$plugin"; then
+      herdr plugin link "$HOME/.config/herdr/local-plugins/$plugin"
+    fi
+  done
 fi
 {{ end -}}
