@@ -19,6 +19,7 @@ Environment variables for Claude Code go under `[claude.env]` in `.chezmoidata/c
 ## Plugins
 
 - [caveman](https://github.com/JuliusBrussee/caveman): makes replies shorter. It is on in every session; say `stop caveman` to turn it off for the current one.
+- [ponytail](https://github.com/DietrichGebert/ponytail): pushes for the smallest change that solves the task. It is on in every session at level `full`; run `/ponytail off` to turn it off for the current one.
 
 ### Add a plugin
 
@@ -28,20 +29,22 @@ Add an entry to `.chezmoidata/claude.toml`, then run `chezmoi apply`:
     id = "plugin@marketplace"
     source = "owner/repo"
 
-### Update caveman
+### Update plugins
 
 `chezmoi apply` installs missing plugins but does not update installed ones. On each machine, run:
 
     claude plugin marketplace update caveman
     claude plugin update caveman@caveman
+    claude plugin marketplace update ponytail
+    claude plugin update ponytail@ponytail
 
-Then restart Claude Code. To update automatically instead, turn on auto-update in Claude Code under `/plugin` > Marketplaces > caveman.
+Then restart Claude Code. Updates are manual on purpose: plugins can run hooks, so check a new release before installing it.
 
 ### Remove a plugin
 
 Delete its entry from `.chezmoidata/claude.toml`, then uninstall it on each machine:
 
-    claude plugin uninstall caveman@caveman
+    claude plugin uninstall plugin@marketplace
 
 ## Skills
 

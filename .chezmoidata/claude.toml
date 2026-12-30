@@ -10,3 +10,7 @@ CLAUDE_CODE_NATIVE_CURSOR = "1" # use the terminal's own cursor instead of a dra
 [[claude.plugins]]
 id = "caveman@caveman" # plugin@marketplace
 source = "JuliusBrussee/caveman" # GitHub repo of the marketplace
+
+[[claude.plugins]]
+id = "ponytail@ponytail"
+source = "DietrichGebert/ponytail"
