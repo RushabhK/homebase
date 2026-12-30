@@ -108,6 +108,9 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# Select command line text with shift + arrows, and by word with option + shift + arrows
+[[ -r ~/.config/zsh/shift-select.zsh ]] && source ~/.config/zsh/shift-select.zsh
+
 # Claude Code with permission prompts skipped, confined by srt (rules: ~/.srt-claude.json)
 yolo() {
   case "$HOME/" in

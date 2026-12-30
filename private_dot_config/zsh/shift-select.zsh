@@ -1,0 +1,74 @@
+# Select text on the command line with the keyboard, like in Warp.
+#
+#   shift + left/right         select by character
+#   option + shift + left/right  select by word
+#
+# While text is selected, typing or pasting replaces it, backspace deletes it,
+# left/right jump to its edge, and any other key deselects and works as usual.
+#
+# A separate keymap is active during a selection, so normal keys are untouched.
+
+_shift_select_move() {
+  if (( ! REGION_ACTIVE )); then
+    MARK=$CURSOR
+    REGION_ACTIVE=1
+    zle -K shift-select
+  fi
+  zle $1
+}
+_shift_select_left()       { _shift_select_move backward-char }
+_shift_select_right()      { _shift_select_move forward-char }
+_shift_select_word_left()  { _shift_select_move backward-word }
+_shift_select_word_right() { _shift_select_move emacs-forward-word }
+
+_shift_select_end() {
+  REGION_ACTIVE=0
+  zle -K main
+}
+
+_shift_select_delete() {
+  local start=$(( MARK < CURSOR ? MARK : CURSOR ))
+  local end=$(( MARK < CURSOR ? CURSOR : MARK ))
+  _shift_select_end
+  BUFFER="${BUFFER[1,start]}${BUFFER[end+1,-1]}"
+  CURSOR=$start
+}
+
+# Push the key back so the main keymap handles it.
+_shift_select_replace() { _shift_select_delete; zle -U -- "$KEYS" }
+_shift_select_cancel()  { _shift_select_end; zle -U -- "$KEYS" }
+
+_shift_select_to_start() { (( CURSOR > MARK )) && CURSOR=$MARK; _shift_select_end }
+_shift_select_to_end()   { (( CURSOR < MARK )) && CURSOR=$MARK; _shift_select_end }
+
+() {
+  local name keymap
+  for name in left right word_left word_right delete replace cancel to_start to_end; do
+    zle -N _shift_select_$name
+  done
+
+  bindkey -N shift-select
+  bindkey -M shift-select -R '^@'-'^?' _shift_select_cancel
+  bindkey -M shift-select -R ' '-'~' _shift_select_replace
+  bindkey -M shift-select -R '\M-^@'-'\M-^?' _shift_select_replace
+  bindkey -M shift-select '^[[200~' _shift_select_replace   # paste
+
+  # backspace, forward delete, option + backspace
+  for name in '^?' '^H' '^D' '^[[3~' '^[^?'; do
+    bindkey -M shift-select "$name" _shift_select_delete
+  done
+  bindkey -M shift-select '^[[D' _shift_select_to_start
+  bindkey -M shift-select '^[OD' _shift_select_to_start
+  bindkey -M shift-select '^[[C' _shift_select_to_end
+  bindkey -M shift-select '^[OC' _shift_select_to_end
+
+  for keymap in main shift-select; do
+    bindkey -M $keymap '^[[1;2D' _shift_select_left
+    bindkey -M $keymap '^[[1;2C' _shift_select_right
+    bindkey -M $keymap '^[[1;4D' _shift_select_word_left
+    bindkey -M $keymap '^[[1;4C' _shift_select_word_right
+    # Some terminals report option as meta
+    bindkey -M $keymap '^[[1;10D' _shift_select_word_left
+    bindkey -M $keymap '^[[1;10C' _shift_select_word_right
+  done
+}
