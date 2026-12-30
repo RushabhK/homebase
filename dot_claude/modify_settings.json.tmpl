@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+# Sets the environment variables listed in .chezmoidata/claude.toml in Claude Code's settings.
+# Claude Code also writes to this file, so every other setting is left alone.
+import json
+import sys
+
+wanted = {{ .claude.env | toJson }}
+
+current = sys.stdin.read()
+settings = json.loads(current) if current.strip() else {}
+env = settings.setdefault("env", {})
+
+if all(env.get(name) == value for name, value in wanted.items()):
+    sys.stdout.write(current)
+else:
+    env.update(wanted)
+    sys.stdout.write(json.dumps(settings, indent=2, ensure_ascii=False) + "\n")

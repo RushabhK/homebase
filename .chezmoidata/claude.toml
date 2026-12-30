@@ -1,3 +1,9 @@
+# Environment variables to set in ~/.claude/settings.json.
+# dot_claude/modify_settings.json.tmpl reads this list.
+
+[claude.env]
+CLAUDE_CODE_NATIVE_CURSOR = "1" # use the terminal's own cursor instead of a drawn block
+
 # Claude Code plugins to install on every machine.
 # run_after_setup-claude.sh.tmpl reads this list.
 

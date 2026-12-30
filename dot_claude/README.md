@@ -1,13 +1,20 @@
 # Claude Code
 
-My [Claude Code](https://claude.com/claude-code) plugins and skills. `chezmoi apply` sets them up on every Mac.
+My [Claude Code](https://claude.com/claude-code) settings, plugins and skills. `chezmoi apply` sets them up on every Mac.
 
 ## What's here
 
-- [`.chezmoidata/claude.toml`](../.chezmoidata/claude.toml): the plugins to install
+- [`.chezmoidata/claude.toml`](../.chezmoidata/claude.toml): the plugins to install and the environment variables to set
+- [`modify_settings.json.tmpl`](modify_settings.json.tmpl): sets those variables in `~/.claude/settings.json` and leaves the other settings alone
 - [`run_after_setup-claude.sh.tmpl`](../run_after_setup-claude.sh.tmpl): installs the plugins on that list that are missing
 - [`dot_agents/skills`](../dot_agents/skills): my own skills, shared with Codex
 - [`skills`](skills): symlinks that make those skills available to Claude Code
+
+## Settings
+
+Environment variables for Claude Code go under `[claude.env]` in `.chezmoidata/claude.toml`. Run `chezmoi apply`, then restart Claude Code. Removing one from the list does not remove it from `~/.claude/settings.json`; delete it there too.
+
+- `CLAUDE_CODE_NATIVE_CURSOR`: uses the terminal's own cursor, so it matches the one in herdr.
 
 ## Plugins
 
