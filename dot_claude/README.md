@@ -16,6 +16,10 @@ Environment variables for Claude Code go under `[claude.env]` in `.chezmoidata/c
 
 - `CLAUDE_CODE_NATIVE_CURSOR`: uses the terminal's own cursor, so it matches the one in herdr.
 
+## Desktop app
+
+[`modify_private_claude_desktop_config.json`](<../private_Library/private_Application Support/private_Claude/modify_private_claude_desktop_config.json>) turns off the Claude desktop app's Quick Entry shortcut (double-tap Option), which gets in the way when I use Option to move between words. It leaves the app's other settings alone. Quit the app before running `chezmoi apply`, because it can overwrite the file while it is open.
+
 ## Plugins
 
 - [caveman](https://github.com/JuliusBrussee/caveman): makes replies shorter. It is on in every session; say `stop caveman` to turn it off for the current one.

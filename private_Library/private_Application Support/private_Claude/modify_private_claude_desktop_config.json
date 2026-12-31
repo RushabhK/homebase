@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+# Turns off the Claude desktop app's double-tap Option shortcut for Quick Entry.
+# The app also writes to this file, so every other setting is left alone.
+import json
+import sys
+
+wanted = {"quickEntryShortcut": "off"}
+
+current = sys.stdin.read()
+config = json.loads(current) if current.strip() else {}
+preferences = config.setdefault("preferences", {})
+
+if all(preferences.get(name) == value for name, value in wanted.items()):
+    sys.stdout.write(current)
+else:
+    preferences.update(wanted)
+    sys.stdout.write(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
