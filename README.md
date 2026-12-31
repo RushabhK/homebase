@@ -31,6 +31,16 @@ See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and mac
 
 To move to a new release, change `tag`, `zip` and `sha256` in `run_after_setup-keepingyouawake.sh.tmpl`, then run `chezmoi apply`.
 
+### With the lid closed
+
+[Sleepless](https://github.com/Aboudjem/Sleepless) keeps the Mac awake with the lid closed, on battery and without an external display. It needs an Apple Silicon Mac with macOS 26 or later.
+
+`chezmoi apply` installs it through Homebrew if missing, then runs its `grant.sh`. That asks for confirmation and the admin password, and adds a sudo rule that lets Sleepless turn lid-close sleep on and off without a password. The rule allows only `pmset -a disablesleep 0` and `pmset -a disablesleep 1`.
+
+The app is not notarized, so approve its first launch in System Settings > Privacy & Security > Open Anyway. Then turn it on from its menu bar icon. Do not put the Mac in a bag while it is on; it can overheat.
+
+To remove it with its sudo rule, run `/Applications/Sleepless.app/Contents/Resources/uninstall.sh`. `brew uninstall` leaves the rule behind.
+
 ## Claude Code
 
 See the [Claude Code setup](dot_claude/README.md) for its plugins and skills, including how to add and update them.

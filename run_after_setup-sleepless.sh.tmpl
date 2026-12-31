@@ -1,0 +1,21 @@
+{{ if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") -}}
+#!/bin/sh
+# Installs Sleepless, which keeps the Mac awake with the lid closed, and its sudo rule.
+# Runs on every apply; does nothing if both are in place.
+PATH="/opt/homebrew/bin:$PATH"
+app=/Applications/Sleepless.app
+rule=/etc/sudoers.d/sleepless-disablesleep
+
+if [ ! -d "$app" ]; then
+  brew install --cask aboudjem/tap/sleepless || { echo "Could not install Sleepless; it needs macOS 26 or later."; exit 0; }
+fi
+
+if [ ! -e "$rule" ]; then
+  # grant.sh asks for confirmation and the admin password, so it needs a terminal.
+  if [ -t 0 ]; then
+    "$app/Contents/Resources/grant.sh" || echo "The Sleepless sudo rule was not added. To add it, run: $app/Contents/Resources/grant.sh"
+  else
+    echo "Sleepless needs its sudo rule. Run: $app/Contents/Resources/grant.sh"
+  fi
+fi
+{{ end -}}
