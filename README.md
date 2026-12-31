@@ -23,6 +23,14 @@ See the [herdr setup](private_dot_config/herdr/README.md) for its plugin and mac
 
 `chezmoi apply` makes VLC the default app for common video types on macOS, using [duti](https://github.com/moretension/duti), which it installs through Homebrew. VLC itself must already be installed. To add a type, edit the list in `run_after_setup-video-player.sh.tmpl`.
 
+## Keeping the Mac awake
+
+[KeepingYouAwake](https://github.com/RushabhK/KeepingYouAwake) is a menu bar app that stops the Mac from going to sleep when idle, so my agents keep running. I use my own fork of [the original](https://github.com/newmarcel/KeepingYouAwake), which adds an on/off switch to its menu. It does not prevent sleep when the lid is closed.
+
+`chezmoi apply` installs it in `/Applications` from the fork's [GitHub release](https://github.com/RushabhK/KeepingYouAwake/releases), replacing the original if that is installed. It needs an Apple Silicon Mac (M1 or later) with macOS 12 or later; the app does not run on Intel Macs.
+
+To move to a new release, change `tag`, `zip` and `sha256` in `run_after_setup-keepingyouawake.sh.tmpl`, then run `chezmoi apply`.
+
 ## Claude Code
 
 See the [Claude Code setup](dot_claude/README.md) for its plugins and skills, including how to add and update them.

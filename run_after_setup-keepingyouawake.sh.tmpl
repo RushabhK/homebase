@@ -1,0 +1,36 @@
+{{ if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") -}}
+#!/bin/sh
+# Installs KeepingYouAwake from a release of my fork (Apple Silicon only, macOS 12 or later).
+# Runs on every apply; does nothing if this release is installed.
+tag=v1.6.9-menu-switch
+zip=KeepingYouAwake-1.6.9-menu-switch-arm64.zip
+sha256=7620951cda7becf8db368e8a0e0de930a3bacd740fb8f26e3ad3710932763206
+
+app=/Applications/KeepingYouAwake.app
+# Records the checksum of the installed release.
+stamp="$HOME/.local/state/keepingyouawake/installed-sha256"
+
+# Only the original is signed with its author's team ID.
+if [ -d "$app" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$sha256" ] &&
+  ! codesign -dv "$app" 2>&1 | grep -q "TeamIdentifier=5KESHV9W85"; then
+  exit 0
+fi
+
+fail() {
+  echo "Could not install KeepingYouAwake: $1"
+  exit 0
+}
+
+tmp=$(mktemp -d) || fail "no temporary folder."
+trap 'rm -rf "$tmp"' EXIT
+
+curl -fsSL -o "$tmp/$zip" "https://github.com/RushabhK/KeepingYouAwake/releases/download/$tag/$zip" || fail "download failed."
+echo "$sha256  $tmp/$zip" | shasum -a 256 -c - >/dev/null 2>&1 || fail "the checksum does not match."
+ditto -x -k "$tmp/$zip" "$tmp" && [ -d "$tmp/KeepingYouAwake.app" ] || fail "the zip could not be unpacked."
+
+pkill -x KeepingYouAwake
+rm -rf "$app"
+ditto "$tmp/KeepingYouAwake.app" "$app" || fail "copying to /Applications failed."
+mkdir -p "$(dirname "$stamp")" && echo "$sha256" >"$stamp"
+open "$app"
+{{ end -}}
