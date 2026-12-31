@@ -1,0 +1,31 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs Hex and makes it start dictation on double-tap Option only, not when Option is held.
+# Runs on every apply; does nothing if all is in place.
+# Uses Hex's own command, because the running app also writes to its settings file.
+PATH="/opt/homebrew/bin:$PATH"
+hex=/Applications/Hex.app/Contents/MacOS/hex
+
+if [ ! -x "$hex" ]; then
+  brew install --cask anomaly-hex || { echo "Could not install Hex; it needs an Apple Silicon Mac with macOS 15 or later."; exit 0; }
+fi
+
+is_set() {
+  [ "$("$hex" settings get "$1" 2>/dev/null)" = "$2" ]
+}
+
+if is_set dictation_hotkey option && is_set double_tap_lock true &&
+  is_set double_tap_only true && is_set labs.double_tap_modifiers true; then
+  exit 0
+fi
+
+# double_tap_modifiers is a Labs feature; double-tap needs it for a shortcut with no letter key.
+"$hex" settings apply - <<'JSON' || echo "Could not change the Hex dictation shortcut."
+{
+  "dictation_hotkey": "option",
+  "double_tap_lock": true,
+  "double_tap_only": true,
+  "labs.double_tap_modifiers": true
+}
+JSON
+{{ end -}}

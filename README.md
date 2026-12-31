@@ -41,6 +41,10 @@ The app is not notarized, so approve its first launch in System Settings > Priva
 
 To remove it with its sudo rule, run `/Applications/Sleepless.app/Contents/Resources/uninstall.sh`. `brew uninstall` leaves the rule behind.
 
+## Dictation
+
+See the [dictation setup](dictation/README.md) for installing Hex, its speech model and its shortcuts.
+
 ## Claude Code
 
 See the [Claude Code setup](dot_claude/README.md) for its plugins and skills, including how to add and update them.
