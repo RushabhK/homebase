@@ -41,6 +41,17 @@ The app is not notarized, so approve its first launch in System Settings > Priva
 
 To remove it with its sudo rule, run `/Applications/Sleepless.app/Contents/Resources/uninstall.sh`. `brew uninstall` leaves the rule behind.
 
+## Switching between displays
+
+[Hammerspoon](https://www.hammerspoon.org) moves the cursor between my displays and focuses the front window there:
+
+- **Control+Option+Up:** the monitor
+- **Control+Option+Down:** the laptop
+
+`chezmoi apply` installs it if missing. On a new Mac, open it once and allow it in System Settings > Privacy & Security > Accessibility.
+
+The shortcuts are in `dot_hammerspoon/init.lua`. After changing them, run `chezmoi apply`, then choose Reload Config from Hammerspoon's menu bar icon.
+
 ## Dictation
 
 See the [dictation setup](dictation/README.md) for installing Hex, its speech model and its shortcuts.

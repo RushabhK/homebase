@@ -5,4 +5,5 @@ iterm
 **/__pycache__
 {{ if ne .chezmoi.os "darwin" }}
 Library
+.hammerspoon
 {{ end }}

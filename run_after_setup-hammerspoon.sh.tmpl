@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs Hammerspoon, which runs the shortcuts in ~/.hammerspoon/init.lua.
+# Runs on every apply; does nothing if it is in place.
+PATH="/opt/homebrew/bin:$PATH"
+
+if [ ! -d /Applications/Hammerspoon.app ]; then
+  brew install --cask hammerspoon || echo "Could not install Hammerspoon; the display shortcuts need it."
+fi
+{{ end -}}
