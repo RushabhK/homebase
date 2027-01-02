@@ -14,3 +14,7 @@ source = "JuliusBrussee/caveman" # GitHub repo of the marketplace
 [[claude.plugins]]
 id = "ponytail@ponytail"
 source = "DietrichGebert/ponytail"
+
+[[claude.plugins]]
+id = "prompt-select@local-plugins"
+source = "$HOME/.claude/local-plugins" # my own plugins, from dot_claude/local-plugins

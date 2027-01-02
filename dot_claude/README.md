@@ -7,6 +7,7 @@ My [Claude Code](https://claude.com/claude-code) settings, plugins and skills. `
 - [`.chezmoidata/claude.toml`](../.chezmoidata/claude.toml): the plugins to install and the environment variables to set
 - [`modify_settings.json.tmpl`](modify_settings.json.tmpl): sets those variables in `~/.claude/settings.json` and leaves the other settings alone
 - [`run_after_setup-claude.sh.tmpl`](../run_after_setup-claude.sh.tmpl): installs the plugins on that list that are missing
+- [`local-plugins`](local-plugins): my own plugins
 - [`dot_agents/skills`](../dot_agents/skills): my own skills, shared with Codex
 - [`skills`](skills): symlinks that make those skills available to Claude Code
 
@@ -24,6 +25,18 @@ Environment variables for Claude Code go under `[claude.env]` in `.chezmoidata/c
 
 - [caveman](https://github.com/JuliusBrussee/caveman): makes replies shorter. It is on in every session; say `stop caveman` to turn it off for the current one.
 - [ponytail](https://github.com/DietrichGebert/ponytail): pushes for the smallest change that solves the task. It is on in every session at level `full`; run `/ponytail off` to turn it off for the current one.
+- [prompt-select](local-plugins/prompt-select): selects text in the prompt with the keyboard. See below.
+
+### Select text in the prompt
+
+- **Shift+Left/Right:** one character
+- **Shift+Up/Down:** one line. With an empty prompt, these still change the effort level.
+- **Shift+Option+Left/Right:** one word
+- **Shift+Cmd+Left/Right:** to the start or end of the line
+
+Typing or pasting replaces the selection, Backspace deletes it, and Esc or a plain arrow clears it.
+
+Shift+Cmd+Left/Right need the iTerm profile in this repo, which sends them as Shift+Home and Shift+End.
 
 ### Add a plugin
 
@@ -32,6 +45,8 @@ Add an entry to `.chezmoidata/claude.toml`, then run `chezmoi apply`:
     [[claude.plugins]]
     id = "plugin@marketplace"
     source = "owner/repo"
+
+To add one of my own, put it in `local-plugins/<name>`, list it in `local-plugins/dot_claude-plugin/marketplace.json`, and use `<name>@local-plugins` with the same `source` as prompt-select.
 
 ### Update plugins
 

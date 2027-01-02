@@ -1,0 +1,5 @@
+{
+  "name": "local-plugins",
+  "owner": { "name": "local" },
+  "plugins": [{ "name": "prompt-select", "source": "./prompt-select" }]
+}
