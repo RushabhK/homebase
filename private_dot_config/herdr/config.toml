@@ -8,3 +8,12 @@ active_row_bg = "#4a8fc0"
 # $project comes from the agent-project plugin: the project the agent is working in,
 # instead of the name of the space it was opened from
 rows = [["state_icon", "machine", "$project", "tab"], ["agent"]]
+
+# Search all agents and terminals. iTerm sends Cmd+E as prefix+f.
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "/usr/bin/python3 ~/.config/herdr/search-sessions.py"
+description = "search agents and terminals"
+width = "80%"
+height = "60%"

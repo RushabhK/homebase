@@ -3,6 +3,7 @@
 My [herdr](https://herdr.dev) settings and plugins. chezmoi puts them in `~/.config/herdr`.
 
 - `config.toml`: herdr settings
+- `search-sessions.py`: the search that Cmd+E opens
 - `local-plugins/agent-notify`: my plugin for macOS notifications from Claude Code
 - `local-plugins/agent-project`: my plugin that names and groups sidebar agents by project
 
@@ -15,9 +16,20 @@ Install herdr from [herdr.dev](https://herdr.dev), then run:
 This runs a [setup script](../../run_after_setup-tools.sh.tmpl) that:
 
 - installs [terminal-notifier](https://github.com/julienXX/terminal-notifier) through Homebrew, which `agent-notify` uses to show macOS notifications
+- installs [fzf](https://github.com/junegunn/fzf) through Homebrew, which the session search uses
 - links the `agent-notify` and `agent-project` plugins to herdr
 
 If you installed herdr after the first `chezmoi apply`, run it again to link the plugins.
+
+## Search all sessions
+
+**Cmd+E** searches every agent and terminal across all spaces. Type to filter, move with Up/Down, and press Enter to jump. Each row shows:
+
+- `[Agent]` or `[Terminal]`
+- the project folder, such as `[homebase]`
+- a summary: the session title for an agent, or the running command or last three commands for a terminal. A name you gave the pane is shown instead.
+
+The iTerm profile in this repo sends Cmd+E as `Ctrl+B`, `f`, which `config.toml` binds to `search-sessions.py`. The last commands are read from the screen, so they depend on the robbyrussell zsh prompt.
 
 ## Agent Notify
 
