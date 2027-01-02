@@ -33,10 +33,13 @@ Environment variables for Claude Code go under `[claude.env]` in `.chezmoidata/c
 - **Shift+Up/Down:** one line. With an empty prompt, these still change the effort level.
 - **Shift+Option+Left/Right:** one word
 - **Shift+Cmd+Left/Right:** to the start or end of the line
+- **Cmd+C / Cmd+X:** copy or cut the selection
 
 Typing or pasting replaces the selection, Backspace deletes it, and Esc or a plain arrow clears it.
 
-Shift+Cmd+Left/Right need the iTerm profile in this repo, which sends them as Shift+Home and Shift+End.
+The Cmd shortcuts need the iTerm profile in this repo. It sends Shift+Cmd+Left/Right as Shift+Home/End, and Cmd+C and Cmd+X as Ctrl+Shift+F9 and F10. The zsh command line uses the same keys, in `private_dot_config/zsh/shift-select.zsh`.
+
+Cmd+C therefore no longer runs iTerm's own Copy. Text selected with the mouse is still copied as soon as it is selected, which is iTerm's default; Edit > Copy also works.
 
 ### Add a plugin
 

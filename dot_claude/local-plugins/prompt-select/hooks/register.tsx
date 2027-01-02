@@ -56,6 +56,24 @@ export const register: Register = on => {
     return {}
   })
 
+  // Cmd+C and Cmd+X: hooks never hear Cmd keys, so iTerm sends these instead.
+  on('ui.key', { component: 'Prompt', key: ['f9', 'f10'], ctrl: true, shift: true }, async ($, e) => {
+    const { text } = await $.prompt.read()
+    const s = active(text)
+    if (!s) return {}
+    const copied = await $.ui.copy({ text: text.slice(from(s), to(s)) })
+    if (!copied.isCopied) {
+      $.ui.toast('Could not copy the selection')
+      return {}
+    }
+    // Cut only the draft that was copied, not one typed into meanwhile.
+    if (e.key === 'f10' && (await $.prompt.read()).text === text) {
+      selection = undefined
+      await $.prompt.fill({ text: text.slice(0, from(s)) + text.slice(to(s)), cursor: from(s) })
+    }
+    return {}
+  })
+
   // Keys that end a selection, including where the editor would see no edit
   // (backspace at the draft's start, left with the cursor already there).
   on(
